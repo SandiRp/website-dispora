@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Announcement, ConnectedApp, Document, Official, OfficialLogo, Post, Service, SkmData, Venue, YocoContent};
+use App\Models\{AgencyProfile, Announcement, ConnectedApp, Document, Official, OfficialLogo, Post, Service, SkmData, Venue, YocoContent};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -22,6 +22,7 @@ class MediaController extends Controller
             'official_logos' => [OfficialLogo::class, ['image_path', 'file_path']],
             'announcements' => [Announcement::class, ['image_path']],
             'yoco_contents' => [YocoContent::class, ['image_path']],
+            'agency_profiles' => [AgencyProfile::class, ['value']],
         ];
         $headers = ['Cache-Control' => 'private, no-store', 'Referrer-Policy' => 'no-referrer'];
         $unavailable = function (int $status) use ($request, $headers) {

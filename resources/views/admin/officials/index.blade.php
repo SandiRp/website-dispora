@@ -1,10 +1,15 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">Kelola Pejabat / Struktur Organisasi</h2>
-            <a href="{{ route('admin.officials.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-sm">
-                + Tambah Pejabat
-            </a>
+            <div class="flex items-center gap-2">
+                <a href="{{ route('admin.organization_settings.index') }}" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-lg text-sm">
+                    Ubah Bagan Struktur
+                </a>
+                <a href="{{ route('admin.officials.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-sm">
+                    + Tambah Pejabat
+                </a>
+            </div>
         </div>
     </x-slot>
 

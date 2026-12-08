@@ -264,6 +264,9 @@
     </section>
 
     <!-- 6. STRUKTUR ORGANISASI -->
+    @php
+        $orgStructureImageUrl = \App\Support\Media::url($orgStructureImage ?? null) ?? asset('images/strukturOrganisasi.png');
+    @endphp
     <section class="py-16 bg-white border-t border-gray-200 overflow-hidden">
         <div class="max-w-7xl mx-auto px-6">
             <div class="flex justify-between items-end mb-8" data-aos="fade-up">
@@ -275,11 +278,11 @@
 
             <div data-aos="zoom-in" class="mb-12 bg-gray-50 p-4 rounded-2xl border border-gray-200 shadow-md">
                 <div class="bg-gray-200 rounded-xl overflow-hidden relative flex items-center justify-center group w-full h-[300px] md:h-[500px]">
-                    <img src="{{ asset('images/strukturOrganisasi.png') }}"
-                        class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition"
+                    <img src="{{ $orgStructureImageUrl }}"
+                        class="absolute inset-0 w-full h-full object-contain bg-white opacity-95 group-hover:opacity-100 transition"
                         alt="Bagan Organisasi">
                     <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300 z-10">
-                        <a href="{{ asset('images/strukturOrganisasi.png') }}" target="_blank"
+                        <a href="{{ $orgStructureImageUrl }}" target="_blank"
                             class="bg-white text-gray-800 px-6 py-3 rounded-lg font-bold shadow-lg flex items-center hover:bg-dispora hover:text-white transition">
                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

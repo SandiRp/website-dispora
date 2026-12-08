@@ -163,6 +163,29 @@
                     </div>
                     @endif
 
+                    {{-- Rating Masyarakat Card --}}
+                    <div class="bg-white/70 backdrop-blur-lg rounded-2xl shadow-sm border border-white/60 p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-gray-700 text-sm uppercase tracking-wider flex items-center gap-2">
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                Rating Masyarakat
+                            </h3>
+                            <span class="text-xs font-bold text-gray-400">{{ number_format($stats['ratings'] ?? 0) }} suara</span>
+                        </div>
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-4xl font-black text-amber-500">{{ number_format($ratingAvg ?? 0, 2) }}</span>
+                            <span class="text-xs font-semibold text-gray-400">/ 5.00</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="{{ route('admin.ratings.index') }}" class="flex-1 text-center bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-xl py-2 text-xs font-bold transition">
+                                Lihat Detail
+                            </a>
+                            <a href="{{ route('admin.ratings.print') }}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-teal-600 hover:bg-teal-700 text-white rounded-xl py-2 text-xs font-bold transition">
+                                Cetak Laporan
+                            </a>
+                        </div>
+                    </div>
+
                     {{-- Quick Links --}}
                     <div class="bg-white/70 backdrop-blur-lg rounded-2xl shadow-sm border border-white/60 p-5">
                         <h3 class="font-bold text-gray-700 text-sm mb-4 uppercase tracking-wider flex items-center gap-2">
@@ -170,6 +193,12 @@
                             Pintasan Cepat
                         </h3>
                         <div class="space-y-1.5">
+                            <a href="{{ route('admin.organization_settings.index') }}" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-sky-50/80 text-gray-700 text-sm font-medium transition group">
+                                <div class="w-8 h-8 bg-sky-100 rounded-lg flex items-center justify-center group-hover:bg-sky-200 transition">
+                                    <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                                </div>
+                                Ubah Struktur Organisasi
+                            </a>
                             <a href="{{ route('admin.posts.create') }}" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-blue-50/80 text-gray-700 text-sm font-medium transition group">
                                 <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition">
                                     <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>

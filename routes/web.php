@@ -40,10 +40,12 @@ Route::get('/dashboard', function () {
         'apps'    => \App\Models\ConnectedApp::where('is_active', true)->count(),
         'skm'     => \App\Models\SkmData::where('is_published', true)->count(),
         'socmed'  => \App\Models\SocialMedia::where('is_active', true)->count(),
+        'ratings' => \App\Models\Rating::count(),
     ];
+    $ratingAvg = $stats['ratings'] > 0 ? round((float) \App\Models\Rating::avg('rating'), 2) : 0.0;
     $recentAgendas = \App\Models\Agenda::orderBy('start_date', 'asc')->take(5)->get();
     $latestSkm = \App\Models\SkmData::where('is_published', true)->orderBy('year', 'desc')->first();
-    return view('dashboard', compact('stats', 'recentAgendas', 'latestSkm'));
+    return view('dashboard', compact('stats', 'ratingAvg', 'recentAgendas', 'latestSkm'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -53,7 +55,8 @@ Route::middleware('auth')->group(function () {
 });
 Route::get('/Halprofil', function () {
     $officials = \App\Models\Official::orderBy('order')->get();
-    return view('Halprofil', compact('officials'));
+    $orgStructureImage = \App\Models\AgencyProfile::getValue(\App\Models\AgencyProfile::KEY_ORG_STRUCTURE_IMAGE);
+    return view('Halprofil', compact('officials', 'orgStructureImage'));
 });
 Route::get('/program', function () {
     $renjaDocs = \App\Models\Document::whereHas('category', function($q) {
@@ -315,6 +318,15 @@ Route::middleware(['auth', 'role:Super Admin|Admin PPID'])->prefix('admin')->nam
 
     // Yoco Contents
     Route::resource('yoco_contents', \App\Http\Controllers\Admin\YocoContentController::class);
+
+    // Hasil Rating Masyarakat & Cetak Laporan
+    Route::get('ratings', [\App\Http\Controllers\Admin\RatingController::class, 'index'])->name('ratings.index');
+    Route::get('ratings/print', [\App\Http\Controllers\Admin\RatingController::class, 'print'])->name('ratings.print');
+    Route::delete('ratings/{rating}', [\App\Http\Controllers\Admin\RatingController::class, 'destroy'])->name('ratings.destroy');
+
+    // Pengaturan Gambar Struktur Organisasi
+    Route::get('organization-settings', [\App\Http\Controllers\Admin\OrganizationSettingController::class, 'index'])->name('organization_settings.index');
+    Route::put('organization-settings', [\App\Http\Controllers\Admin\OrganizationSettingController::class, 'update'])->name('organization_settings.update');
 
     Route::get('files/{folder}/{filename}', [MediaController::class, 'show'])
         ->where('filename', '.+')->name('files.preview');
